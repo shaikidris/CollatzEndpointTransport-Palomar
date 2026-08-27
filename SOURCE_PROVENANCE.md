@@ -5,13 +5,13 @@ This selected project was extracted from `shaikidris/CET` at base commit
 `v4.15.0` to `v4.33.1`.
 
 The retained source tree is the transitive local import closure of
-`CollatzEndpointTransport.Linear.CentralRenyiTransportMain`: 38 modules under
+`CollatzEndpointTransport.Linear.ArbitraryTargetEndpointTransport`: 38 modules under
 `CollatzEndpointTransport/Common` and `CollatzEndpointTransport/Linear`.
 Manuscript files, broad paper audits, generated artifacts, the optional
 quadratic companion, and later FirstPassage work are outside this selected
 project.
 
-`CentralRenyiTransportMain.lean` adds a public uniform corollary of the
+`ArbitraryTargetEndpointTransport.lean` adds a public uniform corollary of the
 existing fixed-total central Renyi pullback chain. It does not alter the CET
 headline descent theorems or constants. `Challenge.lean` restates that
 corollary using a small Mathlib-only public vocabulary, while `Solution.lean`

@@ -2,19 +2,19 @@
 version: "v0.4"
 
 project:
-  name: "Fixed-Total Renyi Endpoint Transport for the Collatz Map"
+  name: "Quantitative Arbitrary-Target Transport Through Collatz Endpoints"
   description: >-
-    A Lean 4 formalization of a quantitative arbitrary-target transport
-    theorem for the shortcut Collatz map. If a set has at most C N^(1-D)
-    exceptions among the positive integers up to N, then, for every central
-    Renyi order 1/2 < theta < 1, every admissible fixed central window, and
-    every positive transport coefficient below the explicit asymptotic slope,
-    its pullback through one floor(log_2 n)-step Collatz endpoint is
-    (K(C+1)D^(-6), transport*D)-dense whenever D is sufficiently small. The
-    cutoff and K depend only on the fixed moment and transport parameters, not
-    on the target set or C,D. The theorem isolates the reusable one-block
-    mechanism underlying an earlier stretched-logarithmic descent result; it
-    is not a pointwise Collatz-convergence claim.
+    A Lean 4 formalization of a quantitative stability theorem for the
+    one-block endpoint-pullback operator of the shortcut Collatz map. If an
+    arbitrary target set has at most C N^(1-D) exceptions among the positive
+    integers up to N, then, for every central Renyi order 1/2 < theta < 1,
+    every admissible fixed central window, and every positive transport
+    coefficient below the explicit asymptotic slope, its pullback through one
+    floor(log_2 n)-step endpoint is (K(C+1)D^(-6), transport*D)-dense whenever
+    D is sufficiently small. The cutoff and K depend only on the fixed moment
+    and transport parameters, not on the target set or C,D. This is an
+    operator-level arbitrary-target theorem, not a pointwise convergence or
+    eventual-descent claim.
   authors:
     - "Idris Ali Shaik (ORCID 0009-0009-9699-9712)"
   license: "Apache-2.0"
@@ -34,8 +34,8 @@ sources:
     location: "https://doi.org/10.5281/zenodo.21982543"
     relationship: "formalizes"
     note: >-
-      The selected declaration packages the manuscript's central fixed-total
-      one-block pullback theorem as a uniform arbitrary-target transport
+      The selected declaration packages the manuscript's central one-block
+      pullback theorem as a uniform arbitrary-target transport
       corollary. It preserves the linear density-exponent slope below an
       explicit cutoff and replaces the sharper exact one-stage prefactor by
       the formally proved uniform K(C+1)D^(-6) majorant. The manuscript proof
@@ -54,9 +54,10 @@ related_formalizations:
     relationship: "independent"
     note: >-
       Later independent Collatz first-passage formalization with stronger
-      almost-all landing conclusions. It does not import CET. CET is described
-      as an earlier methodological prequel, not as a logical dependency or a
-      stronger descent theorem.
+      almost-all landing conclusions. It does not import CET and does not state
+      the arbitrary-target endpoint-pullback theorem selected here. This CET
+      entry records an operator-level methodological prequel, not a competing
+      descent theorem.
 
 status:
   scope: >-
@@ -75,7 +76,7 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "CollatzEndpointTransportPalomar.central_renyi_quantitative_endpoint_transport"
+    - declaration: "CollatzEndpointTransportPalomar.quantitative_arbitrary_target_endpoint_transport"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -140,7 +141,7 @@ alignment:
         Manuscript central one-block pullback theorem; Lean declarations
         CollatzEndpointTransport.FixedTotal.collatzPullback_dense_centralRenyi
         and centralRenyiPullbackConstant_le_stage
-      lean: "CollatzEndpointTransportPalomar.central_renyi_quantitative_endpoint_transport"
+      lean: "CollatzEndpointTransportPalomar.quantitative_arbitrary_target_endpoint_transport"
       module: "Solution"
       status: "proved"
       note: >-

@@ -1,7 +1,7 @@
-import CollatzEndpointTransport.Linear.CentralRenyiTransportMain
+import CollatzEndpointTransport.Linear.ArbitraryTargetEndpointTransport
 
 /-!
-# Proved fixed-total Renyi endpoint transport
+# Proved arbitrary-target transport through Collatz endpoints
 
 Comparator builds this module separately from `Challenge.lean` and checks that
 the theorem below has exactly the advertised type under the permitted axiom
@@ -38,7 +38,7 @@ def centralRenyiAlpha (theta : ℝ) : ℝ :=
 def centralRenyiAsymptoticRate (theta : ℝ) : ℝ :=
   theta / (1 + theta) * (Real.log 3 / (2 * Real.log 2))
 
-theorem central_renyi_quantitative_endpoint_transport
+theorem quantitative_arbitrary_target_endpoint_transport
     {theta eta transport : ℝ}
     (htheta0 : 1 / 2 < theta)
     (htheta1 : theta < 1)
@@ -65,7 +65,7 @@ theorem central_renyi_quantitative_endpoint_transport
       CollatzEndpointTransport.FixedTotal.centralRenyiAsymptoticRate] using
         htransport
   obtain ⟨Dcut, K, hDcut0, hDcut1, hK, hpull⟩ :=
-    CollatzEndpointTransport.FixedTotal.centralRenyiQuantitativeEndpointTransport
+    CollatzEndpointTransport.FixedTotal.quantitativeArbitraryTargetEndpointTransport
       htheta0 htheta1 heta0 heta1' htransport0 htransport'
   refine ⟨Dcut, K, hDcut0, hDcut1, hK, ?_⟩
   intro S C D hS hDcut

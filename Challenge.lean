@@ -4,7 +4,7 @@ import Mathlib.Logic.Function.Iterate
 import Mathlib.Order.Interval.Finset.Nat
 
 /-!
-# Fixed-total Renyi endpoint transport for the Collatz map
+# Quantitative arbitrary-target transport through Collatz endpoints
 
 This statement isolates a reusable one-block theorem rather than an eventual
 descent conclusion.  Let `S` be any set of positive integers whose complement
@@ -16,10 +16,10 @@ power-saving complement.  Its exponent is `transport * D`, uniformly over
 the target set `S` and its parameters `C,D` once `D` is sufficiently small.
 
 The polynomial `D⁻⁶` cost is a uniform majorant.  The underlying development
-also retains the sharper parameter-dependent one-stage constant.  This
-quantitative transport theorem is the reusable input from which the earlier
-stretched-logarithmic descent result was derived; the later first-passage
-formalization is logically independent and does not import this project.
+also retains the sharper parameter-dependent one-stage constant.  This is an
+operator-level arbitrary-target theorem.  It makes no eventual-descent claim;
+the separate first-passage formalization proves stronger landing conclusions
+and does not import this project.
 -/
 
 namespace CollatzEndpointTransportPalomar
@@ -62,7 +62,7 @@ def centralRenyiAsymptoticRate (theta : ℝ) : ℝ :=
 
 /-- Every sufficiently small quantitative density exponent is transported
 linearly through one logarithmic Collatz endpoint, for every target set. -/
-theorem central_renyi_quantitative_endpoint_transport
+theorem quantitative_arbitrary_target_endpoint_transport
     {theta eta transport : ℝ}
     (htheta0 : 1 / 2 < theta)
     (htheta1 : theta < 1)

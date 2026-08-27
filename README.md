@@ -1,9 +1,9 @@
-# Fixed-Total Renyi Endpoint Transport for the Collatz Map
+# Quantitative Arbitrary-Target Transport Through Collatz Endpoints
 
 This is the standalone Palomar project for the reusable one-block theorem
 
 ```text
-CollatzEndpointTransportPalomar.central_renyi_quantitative_endpoint_transport
+CollatzEndpointTransportPalomar.quantitative_arbitrary_target_endpoint_transport
 ```
 
 For every central Renyi order `1/2 < theta < 1`, every admissible fixed
@@ -13,10 +13,17 @@ sufficiently small `(C,D)` density exponent to `transport * D`. The constants
 are uniform over the target set and its density parameters, with the proved
 public majorant `K (C+1) D^(-6)`.
 
-This is an arbitrary-target transport theorem, not another eventual-descent
-headline. It isolates the reusable mechanism underlying the earlier CET
-stretched-logarithmic result. The later FirstPassage formalization is
-logically independent and does not import CET.
+This is a stability theorem for the endpoint-pullback operator, not an
+eventual-descent headline. It isolates the reusable mechanism underlying the
+earlier CET stretched-logarithmic result. The later FirstPassage formalization
+proves stronger orbit-landing conclusions, is logically independent, and is
+deliberately outside this entry. The two projects expose different theorem
+interfaces.
+
+The target set is arbitrary. A downstream argument may supply a descent set,
+a terminal event, or another quantitatively dense target and use this theorem
+as its one-block pullback step. The theorem controls that transfer; it does not
+prescribe the later bootstrap or claim that every orbit lands.
 
 ## Selected project
 
@@ -36,11 +43,13 @@ inverse-sixth-power majorant already proved by the CET iteration machinery.
 
 ```bash
 lake exe cache get
-lake build
-lake build Challenge Solution Audit
-ruby scripts/validate-formalization.rb
 bash scripts/check-submission.sh
 ```
+
+For a narrower diagnostic replay, `lake build` checks the retained proof cone,
+while `lake build Challenge Solution Audit` checks the public statement,
+solution wrapper, and axiom report. The preflight command above performs both
+metadata and proof-surface checks in one run.
 
 The project is pinned to Lean `v4.33.1` and Mathlib `v4.33.1`; the committed
 manifest pins Mathlib commit

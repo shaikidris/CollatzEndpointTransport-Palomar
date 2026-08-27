@@ -6,7 +6,7 @@ Authors: Idris Ali Shaik
 import CollatzEndpointTransport.Linear.CentralRenyiPullback
 
 /-!
-# Quantitative central-Renyi endpoint transport
+# Quantitative arbitrary-target endpoint transport
 
 This module exports the arbitrary-target one-block transport theorem supplied
 by the central fixed-total Renyi estimate.  It separates the reusable transport
@@ -37,7 +37,7 @@ positive constants `Dcut` and `K` such that every `(C,D)`-dense target set with
 The constants depend only on `theta`, `eta`, and `transport`; they are uniform
 in the target set and in its density parameters `C` and `D`.
 -/
-theorem centralRenyiQuantitativeEndpointTransport
+theorem quantitativeArbitraryTargetEndpointTransport
     {theta eta transport : ℝ}
     (htheta0 : 1 / 2 < theta)
     (htheta1 : theta < 1)
