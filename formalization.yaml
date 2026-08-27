@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fixed-Total Renyi Endpoint Transport for the Collatz Map"
+  description: >-
+    A Lean 4 formalization of a quantitative arbitrary-target transport
+    theorem for the shortcut Collatz map. If a set has at most C N^(1-D)
+    exceptions among the positive integers up to N, then, for every central
+    Renyi order 1/2 < theta < 1, every admissible fixed central window, and
+    every positive transport coefficient below the explicit asymptotic slope,
+    its pullback through one floor(log_2 n)-step Collatz endpoint is
+    (K(C+1)D^(-6), transport*D)-dense whenever D is sufficiently small. The
+    cutoff and K depend only on the fixed moment and transport parameters, not
+    on the target set or C,D. The theorem isolates the reusable one-block
+    mechanism underlying an earlier stretched-logarithmic descent result; it
+    is not a pointwise Collatz-convergence claim.
+  authors:
+    - "Idris Ali Shaik (ORCID 0009-0009-9699-9712)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Idris Ali Shaik (ORCID 0009-0009-9699-9712)"
+
+classification:
+  arxiv: ["math.NT", "math.LO"]
+  msc2020: ["11B83", "37P99", "03B35"]
+
+sources:
+  - title: "Quantitative Collatz Descent to Stretched-Logarithmic Scale in Natural Density (Almost all)"
+    authors:
+      - "Idris Ali Shaik"
+    id: "doi:10.5281/zenodo.21982543"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.21982543"
+    relationship: "formalizes"
+    note: >-
+      The selected declaration packages the manuscript's central fixed-total
+      one-block pullback theorem as a uniform arbitrary-target transport
+      corollary. It preserves the linear density-exponent slope below an
+      explicit cutoff and replaces the sharper exact one-stage prefactor by
+      the formally proved uniform K(C+1)D^(-6) majorant. The manuscript proof
+      is self-contained; this package supplies supplementary kernel checking.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.21797535"
+    relationship: "builds-on"
+    note: >-
+      Earlier frozen Lean 4.15.0 release of the complete CET article artifact.
+      This submission ports that development to Lean and Mathlib v4.33.1 and
+      adds the narrow Comparator-facing arbitrary-target transport export.
+  - id: "https://github.com/shaikidris/FirstPassageLinearTransport"
+    relationship: "independent"
+    note: >-
+      Later independent Collatz first-passage formalization with stronger
+      almost-all landing conclusions. It does not import CET. CET is described
+      as an earlier methodological prequel, not as a logical dependency or a
+      stronger descent theorem.
+
+status:
+  scope: >-
+    The compared declaration proves one uniform quantitative one-block
+    endpoint-transport theorem for arbitrary target sets. It includes the
+    shortcut map, the exact floor(log_2 n) endpoint, the complement-count
+    definition of (C,D)-density, the central-window constraints, the explicit
+    asymptotic transport slope, a uniform small-D cutoff, and the
+    K(C+1)D^(-6) cost. The full development also proves the sharper exact
+    parameter-dependent pullback and stretched-logarithmic natural-density
+    applications, but those are not advertised by this Comparator entry. The
+    selected theorem does not prove pointwise Collatz convergence, exclude
+    cycles or divergent trajectories, control intermediate iterates, or state
+    the later FirstPassage results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "CollatzEndpointTransportPalomar.central_renyi_quantitative_endpoint_transport"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex with author-supplied mathematical research and verification protocols"
+      tool_setup: >-
+        AI-assisted Lean proof construction, compiler-guided diagnostics,
+        statement extraction, toolchain migration, dependency and axiom
+        auditing, and Palomar package preparation. Lean's kernel is the final
+        checker for the formal proof.
+      cost:
+        wall_time: "multi-session research and formalization effort; not separately tracked"
+        spend_usd: "subscription-based; not separately tracked"
+        hardware: "local macOS workstation plus hosted Codex service"
+      prompting_notes: >-
+        The author supplied the research objective, mathematical constraints,
+        theorem-audit protocol, manuscript correspondence, and release rules.
+        Iterative prompts asked Codex to test proof interfaces, formalize the
+        selected chain, diagnose elaboration failures, port the frozen artifact
+        to Lean 4.33.1, and verify the public statement surface. The author made
+        the mathematical, scope, and release decisions.
+  spend_usd: "subscription-based; not separately tracked"
+  notes: >-
+    OpenAI Codex materially assisted the Lean development and migration. Idris
+    Ali Shaik directed the work, reviewed the outputs, and accepts
+    responsibility for every claim.
+
+fidelity:
+  divergences: >-
+    The selected theorem is a uniform corollary of the manuscript's sharper
+    central pullback theorem. It retains arbitrary target sets, the exact
+    logarithmic endpoint, every transport coefficient below the asymptotic
+    slope, and a uniform small-D cutoff. It deliberately exposes the coarser
+    proved prefactor K(C+1)D^(-6) instead of the manuscript theorem's sharper
+    parameter-dependent one-stage prefactor. No eventual-descent or
+    first-passage theorem is claimed by this Comparator entry. The proof cone
+    was ported from Lean 4.15.0 to Lean 4.33.1 using import-path, parser,
+    elaboration, and tactic-compatibility edits; the mathematical statements
+    of the retained source theorems were not strengthened during that port.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The author and Codex checked the selected statement against the manuscript
+    and frozen Lean release, rebuilt the exact selected theorem closure on
+    Lean 4.33.1, and audited admitted obligations and project-specific axioms. No
+    independent human peer review or journal acceptance is claimed. Palomar's
+    own Comparator, NanoDa, and editorial checks remain to be run on the final
+    public commit.
+
+alignment:
+  namespace: "CollatzEndpointTransportPalomar"
+  statements:
+    - source: >-
+        Manuscript central one-block pullback theorem; Lean declarations
+        CollatzEndpointTransport.FixedTotal.collatzPullback_dense_centralRenyi
+        and centralRenyiPullbackConstant_le_stage
+      lean: "CollatzEndpointTransportPalomar.central_renyi_quantitative_endpoint_transport"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Same shortcut map, floor(log_2 n) endpoint pullback, complement-count
+        density notion, central-window hypotheses, and strict asymptotic
+        transport range. The wrapper makes the constants uniform in the
+        arbitrary target and its C,D parameters and records the proved
+        inverse-sixth-power majorant explicitly.
+
+acknowledgements: >-
+  Built with Lean 4 and Mathlib. OpenAI Codex materially assisted as disclosed
+  under automation; Idris Ali Shaik is responsible for the mathematical
+  content.
