@@ -1,4 +1,4 @@
-import CollatzEndpointTransport.Linear.ArbitraryTargetEndpointTransport
+import CollatzEndpointTransport.Linear.SharpArbitraryTargetEndpointTransport
 
 /-!
 # Proved arbitrary-target transport through Collatz endpoints
@@ -53,7 +53,7 @@ theorem quantitative_arbitrary_target_endpoint_transport
         D ≤ Dcut →
         IsCDDense
           (endpointPullback S)
-          (K * (C + 1) * (D⁻¹) ^ 6)
+          (K * (C + 1) * (D⁻¹) ^ (1 + theta))
           (transport * D) := by
   have heta1' : eta <
       CollatzEndpointTransport.FixedTotal.centralRenyiAlpha theta - 1 / 2 := by
@@ -65,14 +65,14 @@ theorem quantitative_arbitrary_target_endpoint_transport
       CollatzEndpointTransport.FixedTotal.centralRenyiAsymptoticRate] using
         htransport
   obtain ⟨Dcut, K, hDcut0, hDcut1, hK, hpull⟩ :=
-    CollatzEndpointTransport.FixedTotal.quantitativeArbitraryTargetEndpointTransport
+    CollatzEndpointTransport.FixedTotal.quantitativeArbitraryTargetEndpointTransportSharp
       htheta0 htheta1 heta0 heta1' htransport0 htransport'
   refine ⟨Dcut, K, hDcut0, hDcut1, hK, ?_⟩
   intro S C D hS hDcut
   change CollatzEndpointTransport.QuantitativeDensity.IsCDDense S C D at hS
   change CollatzEndpointTransport.QuantitativeDensity.IsCDDense
     (CollatzEndpointTransport.QuantitativeDensity.collatzPullback S)
-    (K * (C + 1) * (D⁻¹) ^ 6) (transport * D)
+    (K * (C + 1) * (D⁻¹) ^ (1 + theta)) (transport * D)
   exact hpull hS hDcut
 
 end

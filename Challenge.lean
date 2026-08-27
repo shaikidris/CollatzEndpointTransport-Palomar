@@ -15,11 +15,10 @@ coefficient below the displayed asymptotic slope, the pullback again has a
 power-saving complement.  Its exponent is `transport * D`, uniformly over
 the target set `S` and its parameters `C,D` once `D` is sufficiently small.
 
-The polynomial `D⁻⁶` cost is a uniform majorant.  The underlying development
-also retains the sharper parameter-dependent one-stage constant.  This is an
-operator-level arbitrary-target theorem.  It makes no eventual-descent claim;
-the separate first-passage formalization proves stronger landing conclusions
-and does not import this project.
+The prefactor retains the moment exponent `1 + theta`: its density cost is
+`D^(-(1+theta))`.  This is an operator-level arbitrary-target theorem.  It
+makes no eventual-descent claim; the separate first-passage formalization
+proves stronger landing conclusions and does not import this project.
 -/
 
 namespace CollatzEndpointTransportPalomar
@@ -77,7 +76,7 @@ theorem quantitative_arbitrary_target_endpoint_transport
         D ≤ Dcut →
         IsCDDense
           (endpointPullback S)
-          (K * (C + 1) * (D⁻¹) ^ 6)
+          (K * (C + 1) * (D⁻¹) ^ (1 + theta))
           (transport * D) := by
   sorry
 

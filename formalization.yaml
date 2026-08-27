@@ -10,7 +10,8 @@ project:
     integers up to N, then, for every central Renyi order 1/2 < theta < 1,
     every admissible fixed central window, and every positive transport
     coefficient below the explicit asymptotic slope, its pullback through one
-    floor(log_2 n)-step endpoint is (K(C+1)D^(-6), transport*D)-dense whenever
+    floor(log_2 n)-step endpoint is
+    (K(C+1)D^(-(1+theta)), transport*D)-dense whenever
     D is sufficiently small. The cutoff and K depend only on the fixed moment
     and transport parameters, not on the target set or C,D. This is an
     operator-level arbitrary-target theorem, not a pointwise convergence or
@@ -37,9 +38,10 @@ sources:
       The selected declaration packages the manuscript's central one-block
       pullback theorem as a uniform arbitrary-target transport
       corollary. It preserves the linear density-exponent slope below an
-      explicit cutoff and replaces the sharper exact one-stage prefactor by
-      the formally proved uniform K(C+1)D^(-6) majorant. The manuscript proof
-      is self-contained; this package supplies supplementary kernel checking.
+      explicit cutoff and retains the manuscript's real prefactor exponent in
+      the formally proved uniform K(C+1)D^(-(1+theta)) majorant. The manuscript
+      proof is self-contained; this package supplies supplementary kernel
+      checking.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
 
@@ -66,12 +68,12 @@ status:
     shortcut map, the exact floor(log_2 n) endpoint, the complement-count
     definition of (C,D)-density, the central-window constraints, the explicit
     asymptotic transport slope, a uniform small-D cutoff, and the
-    K(C+1)D^(-6) cost. The full development also proves the sharper exact
-    parameter-dependent pullback and stretched-logarithmic natural-density
-    applications, but those are not advertised by this Comparator entry. The
-    selected theorem does not prove pointwise Collatz convergence, exclude
-    cycles or divergent trajectories, control intermediate iterates, or state
-    the later FirstPassage results.
+    K(C+1)D^(-(1+theta)) cost. The earlier full CET development also proves
+    stretched-logarithmic natural-density applications, but those application
+    modules are outside this selected snapshot and are not advertised by this
+    Comparator entry. The selected theorem does not prove pointwise Collatz
+    convergence, exclude cycles or divergent trajectories, control
+    intermediate iterates, or state the later FirstPassage results.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -115,9 +117,8 @@ fidelity:
     The selected theorem is a uniform corollary of the manuscript's sharper
     central pullback theorem. It retains arbitrary target sets, the exact
     logarithmic endpoint, every transport coefficient below the asymptotic
-    slope, and a uniform small-D cutoff. It deliberately exposes the coarser
-    proved prefactor K(C+1)D^(-6) instead of the manuscript theorem's sharper
-    parameter-dependent one-stage prefactor. No eventual-descent or
+    slope, and a uniform small-D cutoff. It retains the manuscript's real
+    exponent 1+theta in the uniform prefactor. No eventual-descent or
     first-passage theorem is claimed by this Comparator entry. The proof cone
     was ported from Lean 4.15.0 to Lean 4.33.1 using import-path, parser,
     elaboration, and tactic-compatibility edits; the mathematical statements
@@ -139,8 +140,8 @@ alignment:
   statements:
     - source: >-
         Manuscript central one-block pullback theorem; Lean declarations
-        CollatzEndpointTransport.FixedTotal.collatzPullback_dense_centralRenyi
-        and centralRenyiPullbackConstant_le_stage
+        CollatzEndpointTransport.FixedTotal.collatzPullback_dense_centralRenyi_sharp
+        and sharpCentralRenyiPullbackConstant_le_stage
       lean: "CollatzEndpointTransportPalomar.quantitative_arbitrary_target_endpoint_transport"
       module: "Solution"
       status: "proved"
@@ -148,8 +149,8 @@ alignment:
         Same shortcut map, floor(log_2 n) endpoint pullback, complement-count
         density notion, central-window hypotheses, and strict asymptotic
         transport range. The wrapper makes the constants uniform in the
-        arbitrary target and its C,D parameters and records the proved
-        inverse-sixth-power majorant explicitly.
+        arbitrary target and its C,D parameters and records the proved real
+        inverse-power exponent 1+theta explicitly.
 
 acknowledgements: >-
   Built with Lean 4 and Mathlib. OpenAI Codex materially assisted as disclosed

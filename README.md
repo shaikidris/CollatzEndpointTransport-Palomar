@@ -11,7 +11,8 @@ central window, and every positive transport coefficient below the explicit
 asymptotic slope, one logarithmic-block Collatz endpoint transports every
 sufficiently small `(C,D)` density exponent to `transport * D`. The constants
 are uniform over the target set and its density parameters, with the proved
-public majorant `K (C+1) D^(-6)`.
+public majorant `K (C+1) D^(-(1+theta))`, retaining the central moment
+exponent.
 
 This is a stability theorem for the endpoint-pullback operator, not an
 eventual-descent headline. It isolates the reusable mechanism underlying the
@@ -31,13 +32,14 @@ prescribe the later bootstrap or claim that every orbit lands.
 - `Solution.lean` proves the same public statement from the retained CET
   theorem closure.
 - `Audit.lean` prints the axiom surface of the compared theorem.
-- `CollatzEndpointTransport/` contains exactly the 38-module local import
-  closure needed by the solution.
+- `CollatzEndpointTransport/` contains the 40-module retained source tree,
+  including the historical coarse wrapper and the sharp selected closure.
 - `formalization.yaml` and `comparator.json` provide Palomar v0.4 metadata.
 
-The exact internal pullback keeps a sharper parameter-dependent one-stage
-constant. The compared theorem deliberately exposes the coarser uniform
-inverse-sixth-power majorant already proved by the CET iteration machinery.
+The compared theorem retains the paper's real exponent `1 + theta` in the
+uniform density cost. The older inverse-sixth-power theorem remains in the
+historical module for compatibility, but it is not the Palomar-selected
+statement.
 
 ## Replay
 
