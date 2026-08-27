@@ -53,9 +53,9 @@ while `lake build Challenge Solution Audit` checks the public statement,
 solution wrapper, and axiom report. The preflight command above performs both
 metadata and proof-surface checks in one run.
 
-The project is pinned to Lean `v4.33.1` and Mathlib `v4.33.1`; the committed
+The project is pinned to Lean `v4.33.0` and Mathlib `v4.33.0`; the committed
 manifest pins Mathlib commit
-`0df444a360eaa60ab8c11dca51a86af692955474`.
+`db584cd6d46c92f209a44c0f1c829460d327499d`.
 
 `Audit.lean` reports only `propext`, `Classical.choice`, and `Quot.sound` for
 the compared theorem. No project-specific axiom or admitted proof is used by

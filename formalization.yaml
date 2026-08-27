@@ -50,7 +50,7 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       Earlier frozen Lean 4.15.0 release of the complete CET article artifact.
-      This submission ports that development to Lean and Mathlib v4.33.1 and
+      This submission ports that development to Lean and Mathlib v4.33.0 and
       adds the narrow Comparator-facing arbitrary-target transport export.
   - id: "https://github.com/shaikidris/FirstPassageLinearTransport"
     relationship: "independent"
@@ -104,7 +104,7 @@ automation:
         theorem-audit protocol, manuscript correspondence, and release rules.
         Iterative prompts asked Codex to test proof interfaces, formalize the
         selected chain, diagnose elaboration failures, port the frozen artifact
-        to Lean 4.33.1, and verify the public statement surface. The author made
+        to Lean 4.33.0, and verify the public statement surface. The author made
         the mathematical, scope, and release decisions.
   spend_usd: "subscription-based; not separately tracked"
   notes: >-
@@ -120,7 +120,7 @@ fidelity:
     slope, and a uniform small-D cutoff. It retains the manuscript's real
     exponent 1+theta in the uniform prefactor. No eventual-descent or
     first-passage theorem is claimed by this Comparator entry. The proof cone
-    was ported from Lean 4.15.0 to Lean 4.33.1 using import-path, parser,
+    was ported from Lean 4.15.0 to Lean 4.33.0 using import-path, parser,
     elaboration, and tactic-compatibility edits; the mathematical statements
     of the retained source theorems were not strengthened during that port.
 
@@ -130,7 +130,7 @@ review:
   notes: >-
     The author and Codex checked the selected statement against the manuscript
     and frozen Lean release, rebuilt the exact selected theorem closure on
-    Lean 4.33.1, and audited admitted obligations and project-specific axioms. No
+    Lean 4.33.0, and audited admitted obligations and project-specific axioms. No
     independent human peer review or journal acceptance is claimed. Palomar's
     own Comparator, NanoDa, and editorial checks remain to be run on the final
     public commit.

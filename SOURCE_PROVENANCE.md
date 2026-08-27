@@ -2,7 +2,7 @@
 
 This selected project was extracted from `shaikidris/CET` at base commit
 `4ee16e78b507eaa6f8de0b65498641dff3f080ac` and ported from Lean/Mathlib
-`v4.15.0` to `v4.33.1`.
+`v4.15.0` to `v4.33.0`.
 
 The retained 40-module source tree under `CollatzEndpointTransport/Common` and
 `CollatzEndpointTransport/Linear` contains the transitive local import closure
