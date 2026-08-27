@@ -1,8 +1,11 @@
 # Source provenance
 
-This selected project was extracted from `shaikidris/CET` at base commit
-`4ee16e78b507eaa6f8de0b65498641dff3f080ac` and ported from Lean/Mathlib
-`v4.15.0` to `v4.33.0`.
+This selected project was extracted from `shaikidris/CET` at the authoritative
+source revision `4ee16e78b507eaa6f8de0b65498641dff3f080ac` and ported from
+Lean/Mathlib `v4.15.0` to `v4.33.0`. The separate commit
+`db584cd6d46c92f209a44c0f1c829460d327499d` recorded in the README and Lake
+manifest is the pinned Mathlib `v4.33.0` dependency; it is not a CET source
+revision.
 
 The retained 40-module source tree under `CollatzEndpointTransport/Common` and
 `CollatzEndpointTransport/Linear` contains the transitive local import closure

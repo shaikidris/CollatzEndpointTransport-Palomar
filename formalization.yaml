@@ -50,8 +50,12 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       Earlier frozen Lean 4.15.0 release of the complete CET article artifact.
-      This submission ports that development to Lean and Mathlib v4.33.0 and
-      adds the narrow Comparator-facing arbitrary-target transport export.
+      The authoritative CET source revision extracted for this submission is
+      commit 4ee16e78b507eaa6f8de0b65498641dff3f080ac. Commit
+      db584cd6d46c92f209a44c0f1c829460d327499d is only the pinned Mathlib
+      v4.33.0 dependency and is not a CET source revision. This submission
+      ports the extracted CET source to Lean and Mathlib v4.33.0 and adds the
+      narrow Comparator-facing arbitrary-target transport export.
   - id: "https://github.com/shaikidris/FirstPassageLinearTransport"
     relationship: "independent"
     note: >-
