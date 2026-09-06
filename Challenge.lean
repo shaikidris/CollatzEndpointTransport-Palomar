@@ -4,21 +4,18 @@ import Mathlib.Logic.Function.Iterate
 import Mathlib.Order.Interval.Finset.Nat
 
 /-!
-# Quantitative arbitrary-target transport through Collatz endpoints
+# Refined quantitative arbitrary-target transport through Collatz endpoints
 
-This statement isolates a reusable one-block theorem rather than an eventual
-descent conclusion.  Let `S` be any set of positive integers whose complement
-up to `N` has size at most `C * N^(1-D)`.  Pull `S` back through one shortcut
-Collatz block of length `floor(log₂ n)`.  For every central Renyi order
-`1/2 < theta < 1`, every admissible central window, and every transport
-coefficient below the displayed asymptotic slope, the pullback again has a
-power-saving complement.  Its exponent is `transport * D`, uniformly over
-the target set `S` and its parameters `C,D` once `D` is sufficiently small.
+Let `S` be any set of positive integers whose complement up to `N` has size
+at most `C * N^(1-D)`. Pull `S` back through one shortcut-Collatz block of
+length `floor(log₂ n)`. For every central Renyi order `1/2 < theta < 1`, every
+admissible central window, and every transport coefficient below the explicit
+asymptotic slope, the pullback again has a power-saving complement.
 
-The prefactor retains the moment exponent `1 + theta`: its density cost is
-`D^(-(1+theta))`.  This is an operator-level arbitrary-target theorem.  It
-makes no eventual-descent claim; the separate first-passage formalization
-proves stronger landing conclusions and does not import this project.
+The transported density exponent is `transport * D`. The refined prefactor is
+sublinear in the target constant `C`, with power `theta / (1 + theta)`, and its
+inverse-density cost has power `theta / (2 * (1 + theta))`. The cutoff and
+coefficient are uniform over the arbitrary target and its density parameters.
 -/
 
 namespace CollatzEndpointTransportPalomar
@@ -59,8 +56,17 @@ def centralRenyiAlpha (theta : ℝ) : ℝ :=
 def centralRenyiAsymptoticRate (theta : ℝ) : ℝ :=
   theta / (1 + theta) * (Real.log 3 / (2 * Real.log 2))
 
+/-- Holder exponent applied to the target-density constant. -/
+def holderTargetExponent (theta : ℝ) : ℝ :=
+  theta / (1 + theta)
+
+/-- Inverse-density exponent left after the fixed-size central estimate. -/
+def holderScaleExponent (theta : ℝ) : ℝ :=
+  theta / (2 * (1 + theta))
+
 /-- Every sufficiently small quantitative density exponent is transported
-linearly through one logarithmic Collatz endpoint, for every target set. -/
+linearly through one logarithmic Collatz endpoint, for every target set, with
+the refined Holder prefactor. -/
 theorem quantitative_arbitrary_target_endpoint_transport
     {theta eta transport : ℝ}
     (htheta0 : 1 / 2 < theta)
@@ -76,7 +82,8 @@ theorem quantitative_arbitrary_target_endpoint_transport
         D ≤ Dcut →
         IsCDDense
           (endpointPullback S)
-          (K * (C + 1) * (D⁻¹) ^ (1 + theta))
+          (K * (1 + C ^ holderTargetExponent theta) *
+            (D⁻¹) ^ holderScaleExponent theta)
           (transport * D) := by
   sorry
 

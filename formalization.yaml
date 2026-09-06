@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Quantitative Arbitrary-Target Transport Through Collatz Endpoints"
+  name: "Refined Arbitrary-Target Transport Through Collatz Endpoints"
   description: >-
     A Lean 4 formalization of a quantitative stability theorem for the
     one-block endpoint-pullback operator of the shortcut Collatz map. If an
@@ -11,11 +11,9 @@ project:
     every admissible fixed central window, and every positive transport
     coefficient below the explicit asymptotic slope, its pullback through one
     floor(log_2 n)-step endpoint is
-    (K(C+1)D^(-(1+theta)), transport*D)-dense whenever
-    D is sufficiently small. The cutoff and K depend only on the fixed moment
-    and transport parameters, not on the target set or C,D. This is an
-    operator-level arbitrary-target theorem, not a pointwise convergence or
-    eventual-descent claim.
+    (K(1+C^(theta/(1+theta)))D^(-theta/(2(1+theta))), transport*D)-dense
+    whenever D is sufficiently small. The cutoff and K depend only on the
+    fixed moment and transport parameters, not on the target set or C,D.
   authors:
     - "Idris Ali Shaik (ORCID 0009-0009-9699-9712)"
   license: "Apache-2.0"
@@ -23,25 +21,24 @@ project:
     - "Idris Ali Shaik (ORCID 0009-0009-9699-9712)"
 
 classification:
-  arxiv: ["math.NT", "math.LO"]
-  msc2020: ["11B83", "37P99", "03B35"]
+  arxiv: ["math.NT", "math.PR"]
+  msc2020: ["11B83", "60F10"]
 
 sources:
-  - title: "Quantitative Collatz Descent to Stretched-Logarithmic Scale in Natural Density (Almost all)"
+  - title: "Quantitative Endpoint Transport for the Collatz Map with a Natural-Density Descent Application"
     authors:
       - "Idris Ali Shaik"
-    id: "doi:10.5281/zenodo.21982543"
+    id: "doi:10.5281/zenodo.22544006"
     type: "paper"
-    location: "https://doi.org/10.5281/zenodo.21982543"
+    location: "https://doi.org/10.5281/zenodo.22544006"
     relationship: "formalizes"
     note: >-
-      The selected declaration packages the manuscript's central one-block
-      pullback theorem as a uniform arbitrary-target transport
-      corollary. It preserves the linear density-exponent slope below an
-      explicit cutoff and retains the manuscript's real prefactor exponent in
-      the formally proved uniform K(C+1)D^(-(1+theta)) majorant. The manuscript
-      proof is self-contained; this package supplies supplementary kernel
-      checking.
+      The selected declaration is the manuscript's refined arbitrary-target
+      one-block endpoint-transport theorem. It preserves the exact shortcut
+      map, floor(log_2 n) endpoint, linear density-exponent slope, uniform
+      small-D cutoff, sublinear target-constant power theta/(1+theta), and
+      inverse-density power theta/(2(1+theta)). The manuscript proof is
+      self-contained; this package supplies supplementary kernel checking.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
 
@@ -50,34 +47,25 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       Earlier frozen Lean 4.15.0 release of the complete CET article artifact.
-      The authoritative CET source revision extracted for this submission is
-      commit 4ee16e78b507eaa6f8de0b65498641dff3f080ac. Commit
-      db584cd6d46c92f209a44c0f1c829460d327499d is only the pinned Mathlib
-      v4.33.0 dependency and is not a CET source revision. This submission
-      ports the extracted CET source to Lean and Mathlib v4.33.0 and adds the
-      narrow Comparator-facing arbitrary-target transport export.
+      This selected revision starts from registered Palomar version 2 and adds
+      only the exact refined operator dependency cone.
   - id: "https://github.com/shaikidris/FirstPassageLinearTransport"
     relationship: "independent"
     note: >-
-      Later independent Collatz first-passage formalization with stronger
-      almost-all landing conclusions. It does not import CET and does not state
-      the arbitrary-target endpoint-pullback theorem selected here. This CET
-      entry records an operator-level methodological prequel, not a competing
-      descent theorem.
+      Independent Collatz first-passage formalization with stronger almost-all
+      landing conclusions. It does not import CET and does not state the
+      arbitrary-target endpoint-pullback theorem selected here.
 
 status:
   scope: >-
     The compared declaration proves one uniform quantitative one-block
     endpoint-transport theorem for arbitrary target sets. It includes the
-    shortcut map, the exact floor(log_2 n) endpoint, the complement-count
-    definition of (C,D)-density, the central-window constraints, the explicit
-    asymptotic transport slope, a uniform small-D cutoff, and the
-    K(C+1)D^(-(1+theta)) cost. The earlier full CET development also proves
-    stretched-logarithmic natural-density applications, but those application
-    modules are outside this selected snapshot and are not advertised by this
-    Comparator entry. The selected theorem does not prove pointwise Collatz
-    convergence, exclude cycles or divergent trajectories, control
-    intermediate iterates, or state the later FirstPassage results.
+    shortcut map, exact floor(log_2 n) endpoint, complement-count definition
+    of (C,D)-density, central-window constraints, explicit asymptotic transport
+    slope, uniform small-D cutoff, sublinear target-constant power, and refined
+    inverse-density power. It does not prove pointwise Collatz convergence,
+    exclude cycles or divergent trajectories, control intermediate iterates,
+    or state an eventual-descent or FirstPassage theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -96,9 +84,8 @@ automation:
       framework: "Codex with author-supplied mathematical research and verification protocols"
       tool_setup: >-
         AI-assisted Lean proof construction, compiler-guided diagnostics,
-        statement extraction, toolchain migration, dependency and axiom
-        auditing, and Palomar package preparation. Lean's kernel is the final
-        checker for the formal proof.
+        theorem extraction, dependency and axiom auditing, and Palomar package
+        preparation. Lean's kernel is the final checker for the formal proof.
       cost:
         wall_time: "multi-session research and formalization effort; not separately tracked"
         spend_usd: "subscription-based; not separately tracked"
@@ -106,55 +93,43 @@ automation:
       prompting_notes: >-
         The author supplied the research objective, mathematical constraints,
         theorem-audit protocol, manuscript correspondence, and release rules.
-        Iterative prompts asked Codex to test proof interfaces, formalize the
-        selected chain, diagnose elaboration failures, port the frozen artifact
-        to Lean 4.33.0, and verify the public statement surface. The author made
-        the mathematical, scope, and release decisions.
+        The author made the mathematical, scope, and release decisions.
   spend_usd: "subscription-based; not separately tracked"
   notes: >-
-    OpenAI Codex materially assisted the Lean development and migration. Idris
-    Ali Shaik directed the work, reviewed the outputs, and accepts
-    responsibility for every claim.
+    OpenAI Codex materially assisted the Lean development. Idris Ali Shaik
+    directed the work, reviewed the outputs, and accepts responsibility for
+    every claim.
 
 fidelity:
   divergences: >-
-    The selected theorem is a uniform corollary of the manuscript's sharper
-    central pullback theorem. It retains arbitrary target sets, the exact
-    logarithmic endpoint, every transport coefficient below the asymptotic
-    slope, and a uniform small-D cutoff. It retains the manuscript's real
-    exponent 1+theta in the uniform prefactor. No eventual-descent or
-    first-passage theorem is claimed by this Comparator entry. The proof cone
-    was ported from Lean 4.15.0 to Lean 4.33.0 using import-path, parser,
-    elaboration, and tactic-compatibility edits; the mathematical statements
-    of the retained source theorems were not strengthened during that port.
+    None in the selected theorem. Challenge and Solution expose the manuscript's
+    refined arbitrary-target endpoint transport with the same map, endpoint,
+    density notion, parameter hypotheses, transport exponent, and prefactor
+    powers. No eventual-descent or first-passage theorem is selected.
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    The author and Codex checked the selected statement against the manuscript
-    and frozen Lean release, rebuilt the exact selected theorem closure on
-    Lean 4.33.0, and audited admitted obligations and project-specific axioms. No
-    independent human peer review or journal acceptance is claimed. Palomar's
-    own Comparator, NanoDa, and editorial checks remain to be run on the final
-    public commit.
+    The author and Codex checked the selected statement against the manuscript,
+    rebuilt the exact theorem closure on Lean 4.33.0, and audited admitted
+    obligations and project-specific axioms. No independent human peer review
+    or journal acceptance is claimed.
 
 alignment:
   namespace: "CollatzEndpointTransportPalomar"
   statements:
     - source: >-
-        Manuscript central one-block pullback theorem; Lean declarations
-        CollatzEndpointTransport.FixedTotal.collatzPullback_dense_centralRenyi_sharp
-        and sharpCentralRenyiPullbackConstant_le_stage
+        Manuscript Theorem 5.3; Lean declaration
+        CollatzEndpointTransport.FixedTotal.quantitativeArbitraryTargetEndpointTransportRefined
       lean: "CollatzEndpointTransportPalomar.quantitative_arbitrary_target_endpoint_transport"
       module: "Solution"
       status: "proved"
       note: >-
-        Same shortcut map, floor(log_2 n) endpoint pullback, complement-count
-        density notion, central-window hypotheses, and strict asymptotic
-        transport range. The wrapper makes the constants uniform in the
-        arbitrary target and its C,D parameters and records the proved real
-        inverse-power exponent 1+theta explicitly.
+        Exact selected theorem: same shortcut map, floor(log_2 n) endpoint
+        pullback, complement-count density notion, central-window hypotheses,
+        strict asymptotic transport range, uniform cutoff, and refined
+        target-constant and inverse-density powers.
 
 acknowledgements: >-
   Built with Lean 4 and Mathlib. OpenAI Codex materially assisted as disclosed

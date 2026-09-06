@@ -1,7 +1,7 @@
-import CollatzEndpointTransport.Linear.SharpArbitraryTargetEndpointTransport
+import CollatzEndpointTransport.Linear.RefinedArbitraryTargetEndpointTransport
 
 /-!
-# Proved arbitrary-target transport through Collatz endpoints
+# Proved refined arbitrary-target transport through Collatz endpoints
 
 Comparator builds this module separately from `Challenge.lean` and checks that
 the theorem below has exactly the advertised type under the permitted axiom
@@ -38,6 +38,12 @@ def centralRenyiAlpha (theta : ℝ) : ℝ :=
 def centralRenyiAsymptoticRate (theta : ℝ) : ℝ :=
   theta / (1 + theta) * (Real.log 3 / (2 * Real.log 2))
 
+def holderTargetExponent (theta : ℝ) : ℝ :=
+  theta / (1 + theta)
+
+def holderScaleExponent (theta : ℝ) : ℝ :=
+  theta / (2 * (1 + theta))
+
 theorem quantitative_arbitrary_target_endpoint_transport
     {theta eta transport : ℝ}
     (htheta0 : 1 / 2 < theta)
@@ -53,7 +59,8 @@ theorem quantitative_arbitrary_target_endpoint_transport
         D ≤ Dcut →
         IsCDDense
           (endpointPullback S)
-          (K * (C + 1) * (D⁻¹) ^ (1 + theta))
+          (K * (1 + C ^ holderTargetExponent theta) *
+            (D⁻¹) ^ holderScaleExponent theta)
           (transport * D) := by
   have heta1' : eta <
       CollatzEndpointTransport.FixedTotal.centralRenyiAlpha theta - 1 / 2 := by
@@ -65,14 +72,17 @@ theorem quantitative_arbitrary_target_endpoint_transport
       CollatzEndpointTransport.FixedTotal.centralRenyiAsymptoticRate] using
         htransport
   obtain ⟨Dcut, K, hDcut0, hDcut1, hK, hpull⟩ :=
-    CollatzEndpointTransport.FixedTotal.quantitativeArbitraryTargetEndpointTransportSharp
+    CollatzEndpointTransport.FixedTotal.quantitativeArbitraryTargetEndpointTransportRefined
       htheta0 htheta1 heta0 heta1' htransport0 htransport'
   refine ⟨Dcut, K, hDcut0, hDcut1, hK, ?_⟩
   intro S C D hS hDcut
   change CollatzEndpointTransport.QuantitativeDensity.IsCDDense S C D at hS
   change CollatzEndpointTransport.QuantitativeDensity.IsCDDense
     (CollatzEndpointTransport.QuantitativeDensity.collatzPullback S)
-    (K * (C + 1) * (D⁻¹) ^ (1 + theta)) (transport * D)
+    (K * (1 + C ^
+      CollatzEndpointTransport.FixedTotal.holderTargetExponent theta) *
+      (D⁻¹) ^ CollatzEndpointTransport.FixedTotal.holderScaleExponent theta)
+    (transport * D)
   exact hpull hS hDcut
 
 end
