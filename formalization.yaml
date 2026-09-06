@@ -58,8 +58,11 @@ related_formalizations:
 
 status:
   scope: >-
-    The compared declaration proves one uniform quantitative one-block
-    endpoint-transport theorem for arbitrary target sets. It includes the
+    The authoritative substantive source revision is commit
+    e5c620fbcf7c1a7572732bb8c17ba3ce96a10639 of
+    shaikidris/CollatzEndpointTransport-Palomar. The compared declaration
+    proves one uniform quantitative one-block endpoint-transport theorem for
+    arbitrary target sets. It includes the
     shortcut map, exact floor(log_2 n) endpoint, complement-count definition
     of (C,D)-density, central-window constraints, explicit asymptotic transport
     slope, uniform small-D cutoff, sublinear target-constant power, and refined

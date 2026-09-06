@@ -1,5 +1,16 @@
 # Source provenance
 
+| Role | Repository | Commit |
+|---|---|---|
+| Authoritative source for this refined theorem | `shaikidris/CollatzEndpointTransport-Palomar` | `e5c620fbcf7c1a7572732bb8c17ba3ce96a10639` |
+| Registered Palomar version-2 baseline | `shaikidris/CollatzEndpointTransport-Palomar` | `c8958144e7853723e1e459afe368716e2059a1f6` |
+| Earlier CET extraction source | `shaikidris/CET` | `4ee16e78b507eaa6f8de0b65498641dff3f080ac` |
+| Mathlib dependency pin | `leanprover-community/mathlib4` | `db584cd6d46c92f209a44c0f1c829460d327499d` |
+
+The first row is the authoritative substantive source revision for the
+selected refined theorem. The remaining rows record lineage or dependencies;
+they are not alternative source revisions for that theorem.
+
 This version starts from registered Palomar entry
 `PALOMAR-2026-08-27-000018`, version 2, at source commit
 `c8958144e7853723e1e459afe368716e2059a1f6`. That baseline was itself
