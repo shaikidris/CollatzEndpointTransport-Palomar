@@ -36,8 +36,18 @@ FirstPassage project do not state or replace this arbitrary-target operator.
 
 ```bash
 lake exe cache get
-bash scripts/check-submission.sh
+PALOMAR_SUBMISSION_REPOSITORY="shaikidris/CollatzEndpointTransport-Palomar" \
+PALOMAR_SUBMISSION_COMMIT="$(git rev-parse HEAD)" \
+PALOMAR_REQUIRE_PUSHED=1 \
+  bash scripts/check-submission.sh
 ```
+
+The explicit commit variable makes the release check fail if the intended
+Palomar snapshot differs from the checked-out commit. The repository and
+push checks bind that snapshot to the canonical public `origin/main`. The
+metadata validator also rejects any fixed historical SHA described as the
+authoritative formalization snapshot; authority belongs to the immutable
+commit named by the Palomar intake.
 
 The project is pinned to Lean `v4.33.0` and Mathlib `v4.33.0`; the committed
 manifest pins Mathlib commit

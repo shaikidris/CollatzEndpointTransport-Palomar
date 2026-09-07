@@ -22,6 +22,9 @@ project:
     - name: "Idris Ali Shaik"
       orcid: "0009-0009-9699-9712"
 
+repository:
+  role: "substantive-development"
+
 classification:
   arxiv: ["math.NT", "math.PR"]
   msc2020: ["11B83", "37P99", "60F10"]
@@ -32,7 +35,7 @@ sources:
       - "Idris Ali Shaik"
     id: "doi:10.5281/zenodo.22544006"
     type: "paper"
-    location: "https://doi.org/10.5281/zenodo.22544006"
+    location: "Theorem 5.3"
     relationship: "formalizes"
     note: >-
       The selected declaration is the manuscript's refined arbitrary-target
@@ -60,11 +63,11 @@ related_formalizations:
 
 status:
   scope: >-
-    The authoritative substantive source revision is commit
-    e5c620fbcf7c1a7572732bb8c17ba3ce96a10639 of
-    shaikidris/CollatzEndpointTransport-Palomar. The compared declaration
-    proves one uniform quantitative one-block endpoint-transport theorem for
-    arbitrary target sets. It includes the
+    This repository is a substantive formalization, not a wrapper. The
+    immutable commit named by a Palomar submission is the authoritative
+    substantive formalization snapshot for that intake. The compared
+    declaration proves one uniform quantitative one-block endpoint-transport
+    theorem for arbitrary target sets. It includes the
     shortcut map, exact floor(log_2 n) endpoint, complement-count definition
     of (C,D)-density, central-window constraints, explicit asymptotic transport
     slope, uniform small-D cutoff, sublinear target-constant power, and refined
