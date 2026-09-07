@@ -17,6 +17,13 @@ This version starts from registered Palomar entry
 extracted from the CET formalization at authoritative source revision
 `4ee16e78b507eaa6f8de0b65498641dff3f080ac`.
 
+The version-2 registry correction is carried forward: the author and
+responsible-maintainer name is `Idris Ali Shaik`, the ORCID iD is stored in
+its separate structured field, and the arithmetic-dynamics classification
+`37P99` is retained. The additional `math.PR` and `60F10` classifications
+describe probability used in the selected transport theorem; no logic
+classification is reintroduced.
+
 The present revision replaces the selected coarse arbitrary-target corollary
 by the exact refined operator theorem proved for the manuscript version
 reserved as `10.5281/zenodo.22544006`. The retained source tree is the

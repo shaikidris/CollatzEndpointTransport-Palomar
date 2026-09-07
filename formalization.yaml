@@ -15,14 +15,16 @@ project:
     whenever D is sufficiently small. The cutoff and K depend only on the
     fixed moment and transport parameters, not on the target set or C,D.
   authors:
-    - "Idris Ali Shaik (ORCID 0009-0009-9699-9712)"
+    - name: "Idris Ali Shaik"
+      orcid: "0009-0009-9699-9712"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Idris Ali Shaik (ORCID 0009-0009-9699-9712)"
+    - name: "Idris Ali Shaik"
+      orcid: "0009-0009-9699-9712"
 
 classification:
   arxiv: ["math.NT", "math.PR"]
-  msc2020: ["11B83", "60F10"]
+  msc2020: ["11B83", "37P99", "60F10"]
 
 sources:
   - title: "Quantitative Endpoint Transport for the Collatz Map with a Natural-Density Descent Application"

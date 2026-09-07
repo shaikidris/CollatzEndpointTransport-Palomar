@@ -16,6 +16,10 @@ The transported density exponent is `transport * D`. The refined prefactor is
 sublinear in the target constant `C`, with power `theta / (1 + theta)`, and its
 inverse-density cost has power `theta / (2 * (1 + theta))`. The cutoff and
 coefficient are uniform over the arbitrary target and its density parameters.
+
+This is an operator-level theorem for one block endpoint. It does not assert
+eventual descent, control intermediate iterates, prove pointwise Collatz
+convergence, or exclude cycles or divergent trajectories.
 -/
 
 namespace CollatzEndpointTransportPalomar
@@ -64,9 +68,14 @@ def holderTargetExponent (theta : ℝ) : ℝ :=
 def holderScaleExponent (theta : ℝ) : ℝ :=
   theta / (2 * (1 + theta))
 
-/-- Every sufficiently small quantitative density exponent is transported
-linearly through one logarithmic Collatz endpoint, for every target set, with
-the refined Holder prefactor. -/
+/-- Let `S` have at most `C * N^(1-D)` exceptions among the positive integers
+up to every `N`. For fixed `theta`, central-window half-width `eta`, and
+`transport` in the displayed admissible ranges, there are positive constants
+`Dcut` and `K`, independent of `S`, `C`, and `D`, such that every
+`0 < D <= Dcut` is transported through one logarithmic Collatz endpoint to
+the exponent `transport * D`. The output constant is bounded by the refined
+Holder prefactor with target power `theta / (1 + theta)` and inverse-density
+power `theta / (2 * (1 + theta))`. -/
 theorem quantitative_arbitrary_target_endpoint_transport
     {theta eta transport : ℝ}
     (htheta0 : 1 / 2 < theta)
